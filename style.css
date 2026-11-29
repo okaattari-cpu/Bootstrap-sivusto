@@ -1,0 +1,389 @@
+
+/* ============================================
+   OLLIN SAFKAT - YLEISET TYYLIT
+   Tässä määritellään sivuston yhteiset värit,
+   fontit ja muut yleiset asetukset.
+============================================ */
+
+/* Tuodaan Google Fonts -palvelusta kaksi fonttia:
+   Inter leipätekstiä ja Oswald otsikoita varten. */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap');
+
+/* Määritellään sivuston päävärit muuttujiksi.
+   Näin samoja värejä on helppo käyttää eri kohdissa. */
+:root {
+    --dark: #201e1b;
+    --dark-light: #302c27;
+    --orange: #f28c28;
+    --cream: #f5f0e8;
+    --white: #ffffff;
+}
+
+/* Sivuston yleiset asetukset:
+   taustaväri, tekstin väri, fontti ja reunusten oletusasetukset. */
+body {
+    background-color: var(--cream);
+    color: var(--dark);
+    font-family: 'Inter', sans-serif;
+    margin: 0;
+}
+
+/* Käytetään Oswald-fonttia kaikissa pääotsikoissa
+   sekä navigaation sivuston nimessä. Otsikot muutetaan isoiksi kirjaimiksi. */
+h1, h2, h3, .navbar-brand {
+    font-family: 'Oswald', sans-serif;
+    text-transform: uppercase;
+}
+
+/* Huomioidaan kiinteän navigaation mahdollinen vaikutus
+   sivun sisäisiin linkkeihin siirryttäessä. */
+section {
+    scroll-margin-top: 80px;
+}
+
+
+/* ============================================
+   NAVIGAATIO
+   Muokataan sivun yläreunan navigaatiopalkin
+   värejä, kokoa ja linkkien ulkoasua.
+============================================ */
+
+/* Navigaatiopalkin taustaväri ja sisäiset välit. */
+.navbar {
+    background-color: var(--dark) !important;
+    padding: 18px 0;
+}
+
+/* Ravintolan nimen korostaminen oranssilla värillä. */
+.navbar-brand {
+    color: var(--orange) !important;
+    font-size: 28px;
+    letter-spacing: 2px;
+}
+
+/* Navigaation linkkien tekstin väri, paksuus
+   sekä linkkien väliset etäisyydet. */
+.nav-link {
+    color: var(--white) !important;
+    font-weight: 600;
+    margin-left: 15px;
+    transition: color 0.2s;
+}
+
+/* Vaihdetaan linkin väri oranssiksi,
+   kun käyttäjä vie hiiren sen päälle. */
+.nav-link:hover {
+    color: var(--orange) !important;
+}
+
+
+/* ============================================
+   KARUSELLI
+   Muokataan etusivun kuvakarusellin kuvien kokoa,
+   tummuutta ja kuvien päällä näkyviä tekstejä.
+============================================ */
+
+/* Karusellin kuvat täyttävät koko alueen.
+   object-fit: cover rajaa kuvan niin, ettei se vääristy.
+   brightness tummentaa kuvaa, jotta teksti erottuu paremmin. */
+.carousel-item img {
+    width: 100%;
+    height: 560px;
+    object-fit: cover;
+    filter: brightness(45%);
+}
+
+/* Sijoitetaan karusellin tekstit lähemmäs kuvien keskiosaa. */
+.carousel-caption {
+    bottom: 25%;
+}
+
+/* Karusellin otsikoiden koko, paksuus ja kirjainvälit.
+   clamp mukauttaa otsikon kokoa näytön leveyden mukaan. */
+.carousel-caption h1,
+.carousel-caption h2 {
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* Karusellin kuvaustekstin koko. */
+.carousel-caption p {
+    font-size: 19px;
+}
+
+/* Bootstrapin keltaisen painikkeen muokkaaminen
+   sivuston oranssiin värimaailmaan sopivaksi. */
+.btn-warning {
+    background-color: var(--orange);
+    border-color: var(--orange);
+    color: var(--dark);
+    font-weight: 700;
+    padding: 11px 24px;
+}
+
+/* Painikkeen väri tummenee, kun hiiri viedään sen päälle. */
+.btn-warning:hover {
+    background-color: #db7414;
+    border-color: #db7414;
+}
+
+
+/* ============================================
+   OSIOIDEN OTSIKOT
+   Määritellään sivuston eri osioiden otsikoiden
+   yhteinen ulkoasu ja tekstin väri.
+============================================ */
+
+/* Osioiden pääotsikoiden fontti, koko ja paksuus. */
+.section-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+}
+
+/* Esittelytekstien väri pidetään hieman
+   päätekstiä vaaleampana. */
+.lead {
+    color: #625b53;
+}
+
+
+/* ============================================
+   KATEGORIAT
+   Muokataan etusivun kolmea kategoriaruutua:
+   burgerit, lisukkeet ja juomat.
+============================================ */
+
+/* Kategorioiden tausta, tekstin väri, sisäiset välit
+   sekä pyöristetyt kulmat. */
+.category-box {
+    background-color: var(--dark);
+    color: var(--white);
+    padding: 40px 20px;
+    border-radius: 8px;
+    height: 100%;
+    transition: transform 0.2s;
+}
+
+/* Nostetaan kategoriaruutua hieman ylöspäin,
+   kun käyttäjä vie hiiren sen päälle. */
+.category-box:hover {
+    transform: translateY(-5px);
+}
+
+/* Kategorioiden otsikot korostetaan oranssilla värillä. */
+.category-box h3 {
+    color: var(--orange);
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+
+/* ============================================
+   RUOKALISTA JA KORTIT
+   Muokataan ruokalistaosion taustaa sekä
+   yksittäisten ruoka-annosten Bootstrap-kortteja.
+============================================ */
+
+/* Ruokalistaosion taustaväri erottaa sen muista osioista. */
+.menu-section {
+    background-color: #e7ded1;
+}
+
+/* Korttien tausta, reunat, varjostus ja kulmien pyöristys.
+   Transition tekee hiiriefektistä sulavamman. */
+.card {
+    background-color: var(--white);
+    border: none;
+    border-radius: 8px;
+    overflow: hidden;
+    height: 100%;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+/* Kortti nousee hieman ja saa voimakkaamman varjon,
+   kun käyttäjä vie hiiren sen päälle. */
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* Kaikki ruokalistakorttien kuvat ovat saman korkuisia.
+   object-fit pitää kuvien mittasuhteet oikeina. */
+.card-img-top {
+    height: 240px;
+    object-fit: cover;
+}
+
+/* Lisätään korttien tekstisisällön ympärille tilaa. */
+.card-body {
+    padding: 24px;
+}
+
+/* Ruoka-annosten nimet erottuvat muusta tekstistä
+   Oswald-fontin ja suuremman tekstikoon avulla. */
+.card-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 25px;
+    font-weight: 600;
+}
+
+/* Ruoka-annosten kuvaustekstin väri ja riviväli. */
+.card-text {
+    color: #625b53;
+    line-height: 1.6;
+}
+
+/* Annosten hinnat korostetaan oranssilla värillä
+   ja suuremmalla, paksummalla tekstillä. */
+.price {
+    color: #d97706;
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 0;
+}
+
+
+/* ============================================
+   HAITARI
+   Muokataan Bootstrapin Accordion-komponentin
+   kysymysten ja vastausten ulkoasua.
+============================================ */
+
+/* Haitarin yksittäisten kysymysten reunukset. */
+.accordion-item {
+    border: 1px solid #ded5c9;
+}
+
+/* Haitarin kysymystekstin paksuus. */
+.accordion-button {
+    font-weight: 600;
+}
+
+/* Avattuna olevan kysymyksen taustaväri ja tekstin väri. */
+.accordion-button:not(.collapsed) {
+    background-color: var(--orange);
+    color: var(--dark);
+    box-shadow: none;
+}
+
+/* Muokataan näppäimistöllä valitun kysymyksen
+   ympärillä näkyvää korostusta saavutettavuuden vuoksi. */
+.accordion-button:focus {
+    box-shadow: 0 0 0 0.2rem rgba(242, 140, 40, 0.25);
+}
+
+
+/* ============================================
+   AUKIOLOAJAT
+   Muokataan aukioloaikataulukon sisältävän osion
+   taustaväriä ja taulukon taustaa.
+============================================ */
+
+/* Aukioloaikaosion taustaväri. */
+.hours-section {
+    background-color: #e7ded1;
+}
+
+/* Taulukon tausta pidetään valkoisena,
+   jotta sen sisältö erottuu selkeästi. */
+.table {
+    background-color: var(--white);
+}
+
+
+/* ============================================
+   TILAUSIKKUNA
+   Muokataan Bootstrap Modal -komponentin
+   otsikkoalueen ja sulkemispainikkeen ulkoasua.
+============================================ */
+
+/* Tilausikkunan otsikkoalueen tumma tausta
+   ja valkoinen tekstiväri. */
+.modal-header {
+    background-color: var(--dark);
+    color: var(--white);
+}
+
+/* Tilausikkunan otsikko korostetaan oranssilla. */
+.modal-title {
+    color: var(--orange);
+}
+
+/* Muutetaan sulkemispainikkeen väri vaaleaksi,
+   jotta se erottuu tummasta otsikkoalueesta. */
+.modal-header .btn-close {
+    filter: invert(1);
+}
+
+
+/* ============================================
+   ALATUNNISTE
+   Sivun alareunan yhteystietoalueen värit
+   ja tekstien ulkoasu.
+============================================ */
+
+/* Alatunnisteen tumma tausta ja valkoinen teksti. */
+.footer-section {
+    background-color: var(--dark);
+    color: var(--white);
+}
+
+/* Ravintolan nimi korostetaan oranssilla värillä. */
+.footer-section h2 {
+    color: var(--orange);
+    font-size: 30px;
+    letter-spacing: 2px;
+}
+
+/* Alatunnisteen muiden tekstien vaaleampi väri. */
+.footer-section p {
+    color: #d2c9bd;
+}
+
+
+/* ============================================
+   RESPONSIIIVISUUS
+   Näillä asetuksilla sivusto mukautuu pienempiin
+   näyttöihin, kuten puhelimiin ja tabletteihin.
+============================================ */
+
+/* Seuraavat tyylit otetaan käyttöön,
+   kun näytön leveys on enintään 768 pikseliä. */
+@media (max-width: 768px) {
+
+    /* Pienennetään karusellin kuvien korkeutta mobiilissa. */
+    .carousel-item img {
+        height: 350px;
+    }
+
+    /* Siirretään karusellin tekstejä hieman alemmas. */
+    .carousel-caption {
+        bottom: 15%;
+    }
+
+    /* Pienennetään karusellin otsikoita pienillä näytöillä. */
+    .carousel-caption h1,
+    .carousel-caption h2 {
+        font-size: 25px;
+    }
+
+    /* Pienennetään karusellin kuvaustekstiä. */
+    .carousel-caption p {
+        font-size: 14px;
+    }
+
+    /* Pienennetään osioiden otsikoita mobiililaitteilla. */
+    .section-title {
+        font-size: 29px;
+    }
+
+    /* Pienennetään navigaation ravintolan nimeä. */
+    .navbar-brand {
+        font-size: 23px;
+    }
+}

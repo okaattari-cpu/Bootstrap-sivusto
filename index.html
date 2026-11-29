@@ -1,0 +1,549 @@
+
+<!DOCTYPE html>
+<html lang="fi">
+
+<head>
+    <!-- Sivuston merkistön ja mobiilinäkymän asetukset -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Ollin Safkat | Burgerit & Street Food</title>
+
+    <!-- Bootstrapin valmiit tyylit -->
+    <link rel="stylesheet" href="bootstrap/bootstrap.min.css">
+
+    <!-- Sivuston omat tyylit -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- =====================================
+         NAVIGAATIO
+         Responsiivinen navigaatiopalkki.
+         Mobiilissa linkit avautuvat hampurilaisvalikosta.
+    ====================================== -->
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+
+            <!-- Sivuston nimi ja linkki etusivulle -->
+            <a class="navbar-brand fw-bold" href="#">OLLIN SAFKAT</a>
+
+            <!-- Hampurilaisvalikon painike mobiilinäkymää varten.
+                 data-bs-target kertoo, mikä valikko avataan. -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                aria-controls="navbarNav" aria-expanded="false" aria-label="Avaa navigaatiovalikko">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Navigaatiolinkit, jotka piiloutuvat mobiilissa valikon taakse -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#etusivu">Etusivu</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#menu">Ruokalista</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#aukioloajat">Aukioloajat</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#yhteystiedot">Yhteystiedot</a>
+                    </li>
+
+                </ul>
+
+                <!-- Painike, joka avaa tilausikkunan -->
+                <button class="btn btn-warning ms-lg-3 mt-2 mt-lg-0" type="button" data-bs-toggle="modal"
+                    data-bs-target="#tilausModal">
+                    TILAA NYT
+                </button>
+
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- =====================================
+         ETUSIVU JA KUVAKARUSELLI
+         Bootstrapin karuselli näyttää kolme
+         vaihtuvaa ruokakuvaa ja niiden tekstit.
+    ====================================== -->
+
+    <header id="etusivu">
+
+        <!-- data-bs-ride käynnistää karusellin automaattisesti -->
+        <div id="ruokakaruselli" class="carousel slide" data-bs-ride="carousel">
+
+            <!-- Karusellin alareunan painikkeet, joilla vaihdetaan kuvaa -->
+            <div class="carousel-indicators">
+
+                <button type="button" data-bs-target="#ruokakaruselli" data-bs-slide-to="0" class="active"
+                    aria-current="true" aria-label="Kuva 1"></button>
+
+                <button type="button" data-bs-target="#ruokakaruselli" data-bs-slide-to="1"
+                    aria-label="Kuva 2"></button>
+
+                <button type="button" data-bs-target="#ruokakaruselli" data-bs-slide-to="2"
+                    aria-label="Kuva 3"></button>
+
+            </div>
+
+            <!-- Karusellin sisältämät kuvat ja tekstit -->
+            <div class="carousel-inner">
+
+                <!-- Ensimmäinen kuva on oletuksena aktiivinen -->
+                <div class="carousel-item active">
+                    <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd" class="d-block w-100"
+                        alt="Mehevä hampurilainen">
+
+                    <div class="carousel-caption">
+                        <h1>TERVETULOA OLLIN SAFKOIHIN</h1>
+                        <p>Reilua ruokaa ja kunnolla makua.</p>
+                        <a href="#menu" class="btn btn-warning">Tutustu menuun</a>
+                    </div>
+                </div>
+
+                <!-- Karusellin toinen kuva -->
+                <div class="carousel-item">
+                    <img src="https://images.unsplash.com/photo-1550547660-d9450f859349" class="d-block w-100"
+                        alt="Tuore burgeri ja ranskalaiset">
+
+                    <div class="carousel-caption">
+                        <h2>BURGERIT, JOTKA JÄÄVÄT MIELEEN</h2>
+                        <p>Tuoreet raaka-aineet ja reilut annokset.</p>
+                    </div>
+                </div>
+
+                <!-- Karusellin kolmas kuva -->
+                <div class="carousel-item">
+                    <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877" class="d-block w-100"
+                        alt="Rapeita ranskalaisia perunoita">
+
+                    <div class="carousel-caption">
+                        <h2>HYVÄÄ RUOKAA, RENTOA MEININKIÄ</h2>
+                        <p>Tule nälkäisenä, lähde tyytyväisenä.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Painike edelliseen kuvaan siirtymiseen -->
+            <button class="carousel-control-prev" type="button" data-bs-target="#ruokakaruselli" data-bs-slide="prev"
+                aria-label="Edellinen kuva">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            </button>
+
+            <!-- Painike seuraavaan kuvaan siirtymiseen -->
+            <button class="carousel-control-next" type="button" data-bs-target="#ruokakaruselli" data-bs-slide="next"
+                aria-label="Seuraava kuva">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            </button>
+
+        </div>
+    </header>
+
+
+    <!-- =====================================
+         ESITTELY JA GRID
+         Bootstrapin ruudukkoa käytetään
+         kolmen ruokakategorian asetteluun.
+    ====================================== -->
+
+    <section class="container py-5">
+
+        <!-- Osion otsikko ja esittelyteksti -->
+        <div class="text-center mb-5">
+            <h2 class="section-title">MITÄ MEILTÄ LÖYTYY?</h2>
+            <p class="lead">
+                Ollin Safkat tarjoaa herkullista street foodia
+                ilman turhaa hienostelua.
+            </p>
+        </div>
+
+        <!-- Bootstrapin row muodostaa rivin.
+             g-4 lisää väliä sarakkeiden väliin. -->
+        <div class="row g-4 text-center">
+
+            <!-- Ensimmäinen sarake -->
+            <div class="col-md-4">
+                <div class="category-box">
+                    <h3>🍔 Burgerit</h3>
+                    <p>Mehevät burgerit ja tuoreet täytteet.</p>
+                </div>
+            </div>
+
+            <!-- Toinen sarake -->
+            <div class="col-md-4">
+                <div class="category-box">
+                    <h3>🍟 Lisukkeet</h3>
+                    <p>Rapeat ranskalaiset ja herkulliset dipit.</p>
+                </div>
+            </div>
+
+            <!-- Kolmas sarake -->
+            <div class="col-md-4">
+                <div class="category-box">
+                    <h3>🥤 Juomat</h3>
+                    <p>Kylmät juomat täydentämään ateriasi.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- =====================================
+         RUOKALISTA JA KORTIT
+         Bootstrapin korttikomponentteja käytetään
+         annosten kuvien, kuvausten ja hintojen esittämiseen.
+    ====================================== -->
+
+    <section id="menu" class="menu-section py-5">
+        <div class="container">
+
+            <!-- Ruokalistaosion otsikko -->
+            <div class="text-center mb-5">
+                <h2 class="section-title">SUOSITUIMMAT ANNOKSEMME</h2>
+                <p class="lead">Nälkä lähtee, maku jää.</p>
+            </div>
+
+            <!-- Korttien ruudukko -->
+            <div class="row g-4">
+
+                <!-- Ensimmäinen ruokalista-kortti -->
+                <div class="col-md-4">
+                    <div class="card h-100">
+
+                        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd" class="card-img-top"
+                            alt="Classic burger">
+
+                        <div class="card-body">
+                            <h3 class="card-title">Classic Burger</h3>
+
+                            <p class="card-text">
+                                Naudanlihapihvi, cheddarjuusto,
+                                salaatti, tomaatti ja talon kastike.
+                            </p>
+
+                            <p class="price">12,90 €</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Toinen ruokalista-kortti -->
+                <div class="col-md-4">
+                    <div class="card h-100">
+
+                        <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80"
+                            class="card-img-top" alt="Juustohampurilainen">
+
+                        <div class="card-body">
+                            <h3 class="card-title">Double Cheese</h3>
+
+                            <p class="card-text">
+                                Kaksi naudanlihapihviä, tuplasti
+                                cheddarjuustoa ja herkullinen majoneesi.
+                            </p>
+
+                            <p class="price">15,90 €</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolmas ruokalista-kortti -->
+                <div class="col-md-4">
+                    <div class="card h-100">
+
+                        <img src="https://images.unsplash.com/photo-1573080496219-bb080dd4f877" class="card-img-top"
+                            alt="Ranskalaiset perunat">
+
+                        <div class="card-body">
+                            <h3 class="card-title">Loaded Fries</h3>
+
+                            <p class="card-text">
+                                Rapeat ranskalaiset, juustokastike,
+                                pekoni ja talon oma mausteseos.
+                            </p>
+
+                            <p class="price">8,90 €</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- =====================================
+         HAITARI / USEIN KYSYTYT KYSYMYKSET
+         Bootstrapin accordion-komponentti
+         avaa ja sulkee vastaustekstit painikkeista.
+    ====================================== -->
+
+    <section class="container py-5">
+
+        <div class="text-center mb-4">
+            <h2 class="section-title">USEIN KYSYTTYÄ</h2>
+        </div>
+
+        <!-- Haitarin yksittäiset kysymykset -->
+        <div class="accordion" id="kysymykset">
+
+            <!-- Ensimmäinen kysymys ja vastaus -->
+            <div class="accordion-item">
+
+                <h3 class="accordion-header" id="kysymysYksi">
+                    <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#vastausYksi" aria-expanded="true" aria-controls="vastausYksi">
+                        Voiko ruokia tilata mukaan?
+                    </button>
+                </h3>
+
+                <!-- show tarkoittaa, että vastaus on aluksi näkyvissä -->
+                <div id="vastausYksi" class="accordion-collapse collapse show" aria-labelledby="kysymysYksi"
+                    data-bs-parent="#kysymykset">
+
+                    <div class="accordion-body">
+                        Totta kai! Kaikki annoksemme voi tilata myös mukaan.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Toinen kysymys ja vastaus -->
+            <div class="accordion-item">
+
+                <h3 class="accordion-header" id="kysymysKaksi">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#vastausKaksi" aria-expanded="false" aria-controls="vastausKaksi">
+                        Onko saatavilla kasvisvaihtoehtoja?
+                    </button>
+                </h3>
+
+                <div id="vastausKaksi" class="accordion-collapse collapse" aria-labelledby="kysymysKaksi"
+                    data-bs-parent="#kysymykset">
+
+                    <div class="accordion-body">
+                        Kyllä! Valikoimastamme löytyy myös kasvisvaihtoehtoja.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Kolmas kysymys ja vastaus -->
+            <div class="accordion-item">
+
+                <h3 class="accordion-header" id="kysymysKolme">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                        data-bs-target="#vastausKolme" aria-expanded="false" aria-controls="vastausKolme">
+                        Tarvitseeko pöytä varata etukäteen?
+                    </button>
+                </h3>
+
+                <div id="vastausKolme" class="accordion-collapse collapse" aria-labelledby="kysymysKolme"
+                    data-bs-parent="#kysymykset">
+
+                    <div class="accordion-body">
+                        Pienemmille seurueille pöytävarausta ei yleensä tarvita.
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- =====================================
+         AUKIOLOAJAT JA TAULUKKO
+         Taulukossa esitetään ravintolan aukioloajat.
+         table-responsive mahdollistaa taulukon
+         vaakasuuntaisen vierittämisen pienillä näytöillä.
+    ====================================== -->
+
+    <section id="aukioloajat" class="hours-section py-5">
+        <div class="container">
+
+            <h2 class="section-title text-center mb-4">AUKIOLOAJAT</h2>
+
+            <div class="table-responsive">
+
+                <!-- Bootstrapin taulukko, jossa on raidalliset rivit ja reunukset -->
+                <table class="table table-striped table-bordered">
+
+                    <!-- Taulukon otsikkorivi -->
+                    <thead class="table-dark">
+                        <tr>
+                            <th scope="col">Päivä</th>
+                            <th scope="col">Aukeaa</th>
+                            <th scope="col">Sulkeutuu</th>
+                        </tr>
+                    </thead>
+
+                    <!-- Taulukon varsinaiset tiedot -->
+                    <tbody>
+
+                        <tr>
+                            <th scope="row">Maanantai–perjantai</th>
+                            <td>11:00</td>
+                            <td>21:00</td>
+                        </tr>
+
+                        <tr>
+                            <th scope="row">Lauantai</th>
+                            <td>12:00</td>
+                            <td>23:00</td>
+                        </tr>
+
+                        <tr>
+                            <th scope="row">Sunnuntai</th>
+                            <td>12:00</td>
+                            <td>20:00</td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- =====================================
+         TILAUSLOMAKE / BOOTSTRAP MODAL
+         Tilausikkuna avautuu navigaation
+         TILAA NYT -painikkeesta.
+    ====================================== -->
+
+    <!-- Modal on aluksi piilotettu ja avautuu Bootstrapin avulla -->
+    <div class="modal fade" id="tilausModal" tabindex="-1"
+        aria-labelledby="tilausModalLabel" aria-hidden="true">
+
+        <!-- modal-dialog määrittää ikkunan asettelun -->
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content">
+
+                <!-- Ikkunan otsikko ja sulkemispainike -->
+                <div class="modal-header">
+
+                    <h2 class="modal-title fs-5" id="tilausModalLabel">
+                        TEE TILAUS
+                    </h2>
+
+                    <button type="button" class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Sulje">
+                    </button>
+
+                </div>
+
+                <!-- Ikkunan sisältö ja tilauslomake -->
+                <div class="modal-body">
+
+                    <p>
+                        Valitse suosikkiannoksesi ja täytä yhteystietosi.
+                    </p>
+
+                    <form>
+
+                        <!-- Asiakkaan nimen syöttökenttä -->
+                        <div class="mb-3">
+
+                            <label for="asiakasNimi" class="form-label">
+                                Nimi
+                            </label>
+
+                            <input type="text" class="form-control"
+                                id="asiakasNimi"
+                                placeholder="Kirjoita nimesi"
+                                required>
+
+                        </div>
+
+                        <!-- Asiakkaan puhelinnumeron syöttökenttä -->
+                        <div class="mb-3">
+
+                            <label for="asiakasPuhelin" class="form-label">
+                                Puhelinnumero
+                            </label>
+
+                            <input type="tel" class="form-control"
+                                id="asiakasPuhelin"
+                                placeholder="040 123 4567"
+                                required>
+
+                        </div>
+
+                        <!-- Pudotusvalikko, josta asiakas valitsee annoksen -->
+                        <div class="mb-3">
+
+                            <label for="tilausAnnos" class="form-label">
+                                Valitse annos
+                            </label>
+
+                            <select class="form-select" id="tilausAnnos" required>
+                                <option value="">Valitse annos...</option>
+                                <option>Classic Burger - 12,90 €</option>
+                                <option>Double Cheese - 15,90 €</option>
+                                <option>Loaded Fries - 8,90 €</option>
+                            </select>
+
+                        </div>
+
+                        <!-- Vapaamuotoinen lisätietokenttä -->
+                        <div class="mb-3">
+
+                            <label for="lisatiedot" class="form-label">
+                                Lisätiedot
+                            </label>
+
+                            <textarea class="form-control"
+                                id="lisatiedot" rows="3"
+                                placeholder="Esimerkiksi allergiat tai muut toiveet">
+                            </textarea>
+
+                        </div>
+
+                        <!-- Lomakkeen lähetyspainike -->
+                        <button type="submit" class="btn btn-warning w-100">
+                            LÄHETÄ TILAUS
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+
+    <!-- =====================================
+         ALATUNNISTE
+         Sivuston nimi ja yhteystiedot.
+    ====================================== -->
+
+    <footer id="yhteystiedot" class="footer-section text-center py-4">
+        <div class="container">
+
+            <h2>OLLIN SAFKAT</h2>
+            <p>Hyvää ruokaa, ilman turhaa hienostelua.</p>
+            <p>Esimerkkikatu 1, 04400 Järvenpää</p>
+            <p>Puhelin: 040 123 4567</p>
+            <p class="mb-0">&copy; 2026 Ollin Safkat</p>
+
+        </div>
+    </footer>
+
+
+    <!-- Bootstrap JavaScript tarvitaan esimerkiksi
+         hampurilaisvalikon, karusellin, haitarin ja modalin toimintaan -->
+    <script src="bootstrap/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
